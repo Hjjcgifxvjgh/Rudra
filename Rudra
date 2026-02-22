@@ -1,0 +1,91 @@
+#EDIT BY MUHAMMAD HAMZA
+#FBAN USER AGENT GENERATE 
+#ENJOY
+#❤️☺️🙊🧐
+
+import random
+import os
+
+def line():
+    print("-------------------------------")
+
+green = "\033[0;32m"
+
+brands = {
+    "samsung": ["SM-G920F", "GT-I9195", "SM-T231", "SM-J320F", "GT-I9190", "GT-N7100", "SM-G900F", "SM-A700Y", "SM-G930F", "SM-J510FN", "GT-I9500", "SM-T531", "SGH-I337M", "SM-J810M", "SM-G530T"],
+    "lenovo": ["Lenovo A6000", "Lenovo K10 Note", "Lenovo K8 Note", "Lenovo Z5", "Lenovo A2010", "Lenovo P2a42"],
+    "huawei": ["HUAWEI Y7", "HUAWEI P30", "HUAWEI Mate 10", "HUAWEI Y9", "HUAWEI Nova 3i"],
+    "oneplus": ["ONEPLUS A3003", "ONEPLUS A5010", "ONEPLUS A6003", "ONEPLUS A6013"],
+    "infinix": ["Infinix X650", "Infinix X6811", "Infinix X682B", "Infinix X693"],
+    "oppo": ["CPH1609", "CPH1911", "CPH2083", "OPPO A57", "OPPO F11"],
+    "vivo": ["vivo 1906", "vivo 1915", "vivo Y21", "vivo 1811", "vivo Y91C"]
+}
+
+def fban_ua(selected_brand):  
+    try:  
+        fban = "FB4A"  
+        facebook_version = f"{random.randint(100, 450)}.0.0.{random.randint(1, 40)}.{random.randint(10, 150)}"  
+        fbbv = str(random.randint(10000000, 66666666))  
+        density = random.choice(['1.0', '1.5', '2.0', '2.5', '3.0'])  
+        width = random.choice(["720", "1080", "1280"])  
+        height = random.choice(["720", "1080", "1280", "1440", "1920"])  
+        fbcr = random.choice(['Nepal_Telecom', 'T-Mobile', 'Verizon', 'EE', 'O2', 'Vodafone', 'Orange', 'Free_Mobile', 'TIM', 'Claro', 'VimpelCom', 'Megafon', 'DOCTYPE', 'MTN-CG', 'Cellcom', 'Salaam Telecom', 'LG_U+', 'SK_Telecom', 'Vodafone', 'Telenor', 'Zong', 'Jazz', 'Wind_Tre', 'Yoigo', 'Vodafone', 'BSNL', 'Idea', 'Airtel', 'Etisalat', 'Glo', 'MTN', 'UTL', 'Vinaphone', 'Mobifone', 'Viettel', 'Smart Telecom', 'Ncell', 'Banglalink', 'Robi', 'Salaam', 'Virgin Mobile', 'Bitel', 'Entel', 'Mobile Boost', 'Djezzy', 'KOREK', 'Afghan Wireless', 'Roshan', 'Grameenphone', 'Teletalk', 'BASE'])  
+        fblc = random.choice(["en_US", "en_GB", "es_PK", "fr_FR", "pt_BR", "ru_RU", "ko_KR", "it_IT", "vi_VN", "en_IN", "en_NG", "en_NP", "en_BD", "en_AF", "es_LA", "es_ES"])  
+        fbpn = "com.facebook.katana"  
+  
+        model_versions = {  
+            # Samsung  
+            "SM-G920F": "6.0.1", "GT-I9195": "4.4.2", "SM-T231": "4.4.2", "SM-J320F": "5.1.1",  
+            "GT-I9190": "4.2.2", "GT-N7100": "4.4.2", "SM-G900F": "6.0.1", "SM-A700Y": "5.0.2",  
+            "SM-G930F": "8.0.0", "SM-J510FN": "7.1.1", "GT-I9500": "5.0.1", "SM-T531": "4.4.2",  
+            "SGH-I337M": "5.0.1", "SM-J810M": "9.0", "SM-G530T": "5.1.1",  
+            # Lenovo  
+            "Lenovo A6000": "5.0.2", "Lenovo K10 Note": "9.0", "Lenovo K8 Note": "7.1.1",  
+            "Lenovo Z5": "8.1", "Lenovo A2010": "5.1", "Lenovo P2a42": "7.0",  
+            # Huawei  
+            "HUAWEI Y7": "8.1", "HUAWEI P30": "9.0", "HUAWEI Mate 10": "8.0",  
+            "HUAWEI Y9": "8.1", "HUAWEI Nova 3i": "8.1",  
+            # OnePlus  
+            "ONEPLUS A3003": "8.0", "ONEPLUS A5010": "9.0", "ONEPLUS A6003": "11.0", "ONEPLUS A6013": "10.0",  
+            # Infinix  
+            "Infinix X650": "9.0", "Infinix X6811": "11.0", "Infinix X682B": "11.0", "Infinix X693": "12.0",  
+            # Oppo  
+            "CPH1609": "6.0", "CPH1911": "9.0", "CPH2083": "10.0", "OPPO A57": "6.0", "OPPO F11": "9.0",  
+            # Vivo  
+            "vivo 1906": "9.0", "vivo 1915": "9.0", "vivo Y21": "11.0", "vivo 1811": "8.1", "vivo Y91C": "8.1"  
+        }  
+  
+        selected_brand = selected_brand.lower()  
+        if selected_brand not in brands:  
+            print(f"\033[0;91mBrand '{selected_brand}' not found! Try again.\033[0m")  
+            return  
+  
+        fbbd = fbmf = selected_brand  
+        fbdv = random.choice(brands[selected_brand])  
+        fbsv = model_versions.get(fbdv, f"{random.randint(6, 13)}.{random.randint(0, 5)}.{random.randint(1, 5)}")  
+  
+        user_agent = f"[FBAN/{fban};FBAV/{facebook_version};FBBV/{fbbv};FBDM={{density={density},width={width},height={height}}};FBLC/{fblc};FBCR/{fbcr};FBMF/{fbmf};FBBD/{fbbd};FBPN/{fbpn};FBDV/{fbdv};FBSV/{fbsv};FBOP/1;FBCA/armeabi-v7a:armeabi;]"  
+        print(user_agent)  
+  
+        with open('/sdcard/HAMZA-BYPASSER_FBAN_ua.txt', mode='a', encoding='utf-8') as sv:  
+            sv.write(f"{user_agent}\n")  
+  
+        line()  
+        print(f"{green} UserAgent Saved In : /sdcard/HAMZA-BYPASSER_FBAN_ua.txt")  
+    except Exception as e:  
+        print(f"Error: {e}")
+
+def start():
+    while True:
+        line()
+        print(" Available Brands:")
+        for b in brands.keys():
+            print(f"  → {b.capitalize()}")
+        line()
+        brand_input = input("\033[0;96mEnter brand (e.g. Samsung, Oppo): \033[0m")
+        fban_ua(brand_input)
+        line()
+        input("\033[0;97mPress Enter to create another...\n")
+
+if __name__ == "__main__":
+    start()
